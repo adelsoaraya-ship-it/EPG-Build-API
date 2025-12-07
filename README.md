@@ -16,6 +16,21 @@ npm start
 
 The server will start on port 3000 (or the port specified in the PORT environment variable).
 
+## Deployment
+
+This API is configured to deploy automatically to Vercel. Once deployed, you'll get a public URL like:
+`https://your-project-name.vercel.app`
+
+### Deploy to Vercel:
+
+1. Go to [vercel.com](https://vercel.com)
+2. Sign up with your GitHub account
+3. Click "New Project"
+4. Import your GitHub repository
+5. Click "Deploy"
+
+That's it! Vercel will automatically deploy your API and give you a public URL.
+
 ## Endpoints
 
 ### GET /api/build/:env
@@ -25,9 +40,14 @@ Gets build information from a specific environment.
 **Parameters:**
 - `env`: Environment to query (dev1, dev2, dev3, dev4, dev5, dev6)
 
-**Example:**
+**Example (Local):**
 ```bash
 curl http://localhost:3000/api/build/dev1
+```
+
+**Example (Production):**
+```bash
+curl https://your-project-name.vercel.app/api/build/dev1
 ```
 
 **Response:**
@@ -47,18 +67,28 @@ curl http://localhost:3000/api/build/dev1
 
 Gets build information from all available environments.
 
-**Example:**
+**Example (Local):**
 ```bash
 curl http://localhost:3000/api/build/all
+```
+
+**Example (Production):**
+```bash
+curl https://your-project-name.vercel.app/api/build/all
 ```
 
 ### GET /health
 
 Server health check.
 
-**Example:**
+**Example (Local):**
 ```bash
 curl http://localhost:3000/health
+```
+
+**Example (Production):**
+```bash
+curl https://your-project-name.vercel.app/health
 ```
 
 ### GET /
@@ -94,3 +124,20 @@ If there's a server error:
   "environment": "dev1"
 }
 ```
+
+## 🚀 Live Demo
+
+Once deployed to Vercel, your API will be publicly accessible. Example endpoints:
+
+- **API Documentation**: `https://your-project-name.vercel.app/`
+- **Health Check**: `https://your-project-name.vercel.app/health`
+- **Get Dev1 Builds**: `https://your-project-name.vercel.app/api/build/dev1`
+- **Get All Builds**: `https://your-project-name.vercel.app/api/build/all`
+
+## Notes
+
+- The API automatically handles CORS for web browser requests
+- All timestamps are in ISO 8601 format (UTC)
+- Requests timeout after 10 seconds
+- Invalid environments return 400 status codes
+- Server errors return 500 status codes
