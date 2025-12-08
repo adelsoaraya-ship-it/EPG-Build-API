@@ -47,6 +47,40 @@ async function getBuildInfo(environment) {
     }
 }
 
+// Endpoint to get builds from all environments (MUST be before /api/build/:env)
+app.get('/api/build/all', async (req, res) => {
+    try {
+        const promises = VALID_ENVIRONMENTS.map(async (env) => {
+            try {
+                return await getBuildInfo(env);
+            } catch (error) {
+                return {
+                    environment: env,
+                    git_build: null,
+                    ui_build: null,
+                    error: error.message,
+                    timestamp: new Date().toISOString()
+                };
+            }
+        });
+
+        const results = await Promise.all(promises);
+
+        res.json({
+            success: true,
+            data: results
+        });
+
+    } catch (error) {
+        console.error('Error in /api/build/all:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Internal server error',
+            message: error.message
+        });
+    }
+});
+
 // Main endpoint to get build info
 app.get('/api/build/:env', async (req, res) => {
     try {
@@ -77,40 +111,6 @@ app.get('/api/build/:env', async (req, res) => {
             error: 'Internal server error',
             message: error.message,
             environment: req.params.env
-        });
-    }
-});
-
-// Endpoint to get builds from all environments
-app.get('/api/build/all', async (req, res) => {
-    try {
-        const promises = VALID_ENVIRONMENTS.map(async (env) => {
-            try {
-                return await getBuildInfo(env);
-            } catch (error) {
-                return {
-                    environment: env,
-                    git_build: null,
-                    ui_build: null,
-                    error: error.message,
-                    timestamp: new Date().toISOString()
-                };
-            }
-        });
-
-        const results = await Promise.all(promises);
-
-        res.json({
-            success: true,
-            data: results
-        });
-
-    } catch (error) {
-        console.error('Error in /api/build/all:', error);
-        res.status(500).json({
-            success: false,
-            error: 'Internal server error',
-            message: error.message
         });
     }
 });
