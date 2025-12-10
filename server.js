@@ -52,12 +52,19 @@ app.get('/api/build/all', async (req, res) => {
     try {
         const promises = VALID_ENVIRONMENTS.map(async (env) => {
             try {
-                return await getBuildInfo(env);
+                const buildInfo = await getBuildInfo(env);
+                // Transform structure for /all endpoint: git_build -> BE, ui_build -> FE
+                return {
+                    environment: buildInfo.environment,
+                    BE: buildInfo.git_build,
+                    FE: buildInfo.ui_build,
+                    timestamp: buildInfo.timestamp
+                };
             } catch (error) {
                 return {
                     environment: env,
-                    git_build: null,
-                    ui_build: null,
+                    BE: null,
+                    FE: null,
                     error: error.message,
                     timestamp: new Date().toISOString()
                 };
