@@ -136,8 +136,8 @@ Once deployed to Vercel, your API will be publicly accessible. Example endpoints
 
 ## Notes
 
-- The API automatically handles CORS for web browser requests
-- All timestamps are in ISO 8601 format (UTC)
-- Requests timeout after 10 seconds
-- Invalid environments return 400 status codes
-- Server errors return 500 status codes
+- The API automatically handles CORS for web browser requests.
+- All timestamps are in ISO 8601 format (UTC).
+- Requests timeout after 10 seconds.
+- Invalid environments return 400 status codes.
+- Server errors return 500 status codes.
