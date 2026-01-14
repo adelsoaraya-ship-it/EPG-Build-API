@@ -54,10 +54,13 @@ app.get('/api/build/all', async (req, res) => {
             try {
                 const buildInfo = await getBuildInfo(env);
                 // Transform structure for /all endpoint: git_build -> BE, ui_build -> FE
+                const beValue = buildInfo.git_build || 'N/A';
+                const feValue = buildInfo.ui_build || 'N/A';
                 return {
                     environment: buildInfo.environment,
                     BE: buildInfo.git_build,
                     FE: buildInfo.ui_build,
+                    QA_format: `BE: ${beValue} / FE: ${feValue}`,
                     timestamp: buildInfo.timestamp
                 };
             } catch (error) {
@@ -65,6 +68,7 @@ app.get('/api/build/all', async (req, res) => {
                     environment: env,
                     BE: null,
                     FE: null,
+                    QA_format: "BE: N/A / FE: N/A",
                     error: error.message,
                     timestamp: new Date().toISOString()
                 };
