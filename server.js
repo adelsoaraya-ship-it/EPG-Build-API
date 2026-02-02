@@ -14,7 +14,7 @@ app.use((req, res, next) => {
 });
 
 // List of valid environments
-const VALID_ENVIRONMENTS = ['dev1', 'dev2', 'dev3', 'dev4', 'dev5', 'dev6'];
+const VALID_ENVIRONMENTS = ['dev1', 'dev2', 'dev3', 'dev4', 'dev5', 'dev6', 'automation.staging'];
 
 // Function to get build information
 async function getBuildInfo(environment) {
