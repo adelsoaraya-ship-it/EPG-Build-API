@@ -1,5 +1,7 @@
 const express = require('express');
 const axios = require('axios');
+const fs = require('fs');
+const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -46,6 +48,21 @@ async function getBuildInfo(environment) {
         throw error;
     }
 }
+
+// HTML Dashboard endpoint - serves static HTML file
+app.get('/dashboard', (req, res) => {
+    try {
+        const htmlPath = path.join(__dirname, 'dashboard.html');
+        res.sendFile(htmlPath);
+    } catch (error) {
+        console.error('Error serving dashboard:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Internal server error',
+            message: error.message
+        });
+    }
+});
 
 // Endpoint to get builds from all environments (MUST be before /api/build/:env)
 app.get('/api/build/all', async (req, res) => {
@@ -142,8 +159,9 @@ app.get('/', (req, res) => {
         version: '1.0.0',
         description: 'API to get build information from different EPG environments',
         endpoints: {
-            'GET /api/build/:env': 'Get build info from specific environment (dev1-dev6)',
-            'GET /api/build/all': 'Get build info from all environments',
+            'GET /api/build/:env': 'Get build info from specific environment (dev1-dev6, automation.staging)',
+            'GET /api/build/all': 'Get build info from all environments (JSON)',
+            'GET /dashboard': 'Beautiful HTML dashboard with all environments',
             'GET /health': 'Server health check'
         },
         valid_environments: VALID_ENVIRONMENTS
